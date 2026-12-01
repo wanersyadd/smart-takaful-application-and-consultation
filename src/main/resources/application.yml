@@ -57,7 +57,7 @@ toyyibpay:
 
 gemini:
   api-key: ${GEMINI_API_KEY:}
-  model: ${GEMINI_MODEL:gemini-3.8-flash}
+  model: ${GEMINI_MODEL:gemini-3.1-flash-lite}
   base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/models}
   connect-timeout-ms: 3000
   # Gemini 3.x "thinking" models can take 30s+ on the free tier under load.
