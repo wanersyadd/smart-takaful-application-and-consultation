@@ -85,7 +85,7 @@
   Admin navigation: fixed black sidebar on desktop, top bar + menu on mobile.
   Usage: <th:block th:replace="~{fragments/layout :: adminNav('applications')}"></th:block>
   Pages using it put `lg:pl-64` on <body> so content clears the sidebar.
-  active key: 'applications' | 'consultations' | 'customers' | 'products' | 'content'
+  active key: 'applications' | 'consultations' | 'customers' | 'products' | 'content' | 'assistant'
 -->
 <th:block th:fragment="adminNav(active)">
     <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-hidden bg-ink p-5 text-white lg:flex">
@@ -100,6 +100,7 @@
             <a href="/admin/customers" class="side-link" th:classappend="${active == 'customers'} ? 'is-active' : ''"><i class="fa-solid fa-users"></i>Customers</a>
             <a href="/admin/products" class="side-link" th:classappend="${active == 'products'} ? 'is-active' : ''"><i class="fa-solid fa-box-open"></i>Products</a>
             <a href="/admin/content" class="side-link" th:classappend="${active == 'content'} ? 'is-active' : ''"><i class="fa-solid fa-pen-ruler"></i>Website content</a>
+            <a href="/admin/assistant" class="side-link" th:classappend="${active == 'assistant'} ? 'is-active' : ''"><i class="fa-solid fa-wand-magic-sparkles"></i>AI Assistant<span class="ml-auto rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-gold">AI</span></a>
         </nav>
         <div class="relative mt-auto space-y-2">
             <a href="/" class="side-link"><i class="fa-solid fa-arrow-up-right-from-square"></i>View website</a>
@@ -123,12 +124,16 @@
             <a href="/admin/customers" class="side-link" th:classappend="${active == 'customers'} ? 'is-active' : ''"><i class="fa-solid fa-users"></i>Customers</a>
             <a href="/admin/products" class="side-link" th:classappend="${active == 'products'} ? 'is-active' : ''"><i class="fa-solid fa-box-open"></i>Products</a>
             <a href="/admin/content" class="side-link" th:classappend="${active == 'content'} ? 'is-active' : ''"><i class="fa-solid fa-pen-ruler"></i>Website content</a>
+            <a href="/admin/assistant" class="side-link" th:classappend="${active == 'assistant'} ? 'is-active' : ''"><i class="fa-solid fa-wand-magic-sparkles"></i>AI Assistant</a>
             <form th:action="@{/logout}" method="post">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                 <button class="side-link w-full"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
             </form>
         </div>
     </nav>
+    <!-- Admin AI assistant: floating panel on every admin page (full page at /admin/assistant). -->
+    <div id="mg-assistant" hidden th:attr="data-csrf=${_csrf.token},data-csrf-header=${_csrf.headerName}"></div>
+    <script th:src="@{/js/admin-assistant.js}" src="/js/admin-assistant.js" defer></script>
 </th:block>
 
 <!--

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Assistant - Muqmeen Group</title>
+    <th:block th:replace="~{fragments/layout :: headAssets}"></th:block>
+</head>
+<body class="lg:pl-64">
+<th:block th:replace="~{fragments/layout :: adminNav('assistant')}"></th:block>
+<main class="space-y-6 p-5 sm:p-8">
+    <div>
+        <p class="eyebrow fade-up">Admin Copilot</p>
+        <h1 class="fade-up mt-1 text-3xl font-semibold tracking-tight" style="--d:.05s">AI Assistant</h1>
+        <p class="fade-up mt-1 max-w-2xl text-muted" style="--d:.1s">Ask in Malay or English. The same conversation is available from the
+            <i class="fa-solid fa-wand-magic-sparkles text-gold-deep"></i> button on every admin page.</p>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-[1fr,320px]">
+        <section id="assistant-page" class="min-w-0" aria-label="AI assistant conversation"></section>
+
+        <aside class="min-w-0 space-y-5">
+            <div class="card p-5">
+                <p class="eyebrow">What I can do</p>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li class="flex gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep"><i class="fa-solid fa-database"></i></span><span><b class="font-semibold">Ask about your data</b><br><span class="text-muted">Applications to review, unpaid quotations, corrections, consultations, stats, search.</span></span></li>
+                    <li class="flex gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep"><i class="fa-solid fa-list-check"></i></span><span><b class="font-semibold">Summarise an application</b><br><span class="text-muted">Open an application, then ask. You get what is missing and the next step.</span></span></li>
+                    <li class="flex gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep"><i class="fa-regular fa-message"></i></span><span><b class="font-semibold">Draft customer messages</b><br><span class="text-muted">WhatsApp or email drafts you edit and send yourself.</span></span></li>
+                    <li class="flex gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep"><i class="fa-solid fa-box-open"></i></span><span><b class="font-semibold">Product reference</b><br><span class="text-muted">Compare plans using the product details stored in the system.</span></span></li>
+                </ul>
+            </div>
+            <div class="panel-dark rounded-3xl p-5">
+                <div th:replace="~{fragments/layout :: orbit('width:300px;height:300px;right:-150px;top:-150px')}"></div>
+                <p class="relative eyebrow-dark">Privacy</p>
+                <ul class="relative mt-3 space-y-2 text-sm text-white/75">
+                    <li><i class="fa-solid fa-lock mr-2 text-gold"></i>Lists and figures come straight from the database. Customer records are not sent to the AI.</li>
+                    <li><i class="fa-solid fa-user-shield mr-2 text-gold"></i>Summaries and drafts share only anonymised facts and the customer's first name.</li>
+                    <li><i class="fa-solid fa-eye mr-2 text-gold"></i>Read-only: the assistant never changes, approves or sends anything.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</main>
+</body>
+</html>
