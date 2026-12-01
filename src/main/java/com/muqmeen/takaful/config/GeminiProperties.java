@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class GeminiProperties {
 
     private String apiKey;
-    private String model = "gemini-3.8-flash";
+    private String model = "gemini-3.1-flash-lite";
     private String baseUrl = "https://generativelanguage.googleapis.com/v1beta/models";
     private int connectTimeoutMs = 3000;
     private int readTimeoutMs = 45000;
