@@ -87,3 +87,6 @@ report-latex/
 
 # Local file uploads (customer documents) — never commit
 uploads/
+
+# Local H2 database used when running in dev mode — never commit
+local-data/
