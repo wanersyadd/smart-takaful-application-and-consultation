@@ -32,6 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.ActiveProfiles;
@@ -625,6 +626,14 @@ class DynamicApplicationIntegrationTests {
                 .andExpect(status().is3xxRedirection());
         mockMvc.perform(get("/admin/dashboard").with(user("admin").roles("ADMIN")))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void missingPageRendersTheFriendlyErrorPage() throws Exception {
+        mockMvc.perform(get("/error").requestAttr("jakarta.servlet.error.status_code", 404)
+                        .accept(MediaType.TEXT_HTML))
+                .andExpect(content().string(containsString("find that page")))
+                .andExpect(content().string(containsString("Error 404")));
     }
 
     @Test

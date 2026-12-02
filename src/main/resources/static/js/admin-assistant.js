@@ -23,9 +23,10 @@
   else if ((m = path.match(/^\/admin\/products\/(\d+)/))) context = { type: 'product', id: +m[1] };
   else if ((m = path.match(/^\/admin\/customers\/(\d+)/))) context = { type: 'customer', id: +m[1] };
 
-  // ---------- Quick actions (BM / EN, remembered per browser) ----------
-  let lang = 'ms';
-  try { lang = localStorage.getItem('mg-assistant-lang') || 'ms'; } catch (e) { /* storage blocked */ }
+  // ---------- Quick actions (EN by default to match the site; BM via the toggle, remembered per browser) ----------
+  const LANG_KEY = 'mg-assistant-ui-lang';
+  let lang = 'en';
+  try { lang = localStorage.getItem(LANG_KEY) === 'ms' ? 'ms' : 'en'; } catch (e) { /* storage blocked */ }
   const STARTERS = {
     application: {
       ms: [['Ringkaskan permohonan ini', 'summarize'], ['Draf mesej kepada pelanggan ini', 'draft'], ['Draf mesej minta dokumen yang kurang', 'draft']],
@@ -320,7 +321,7 @@
 
   panel.querySelector('[data-act="lang"]').addEventListener('click', () => {
     lang = lang === 'ms' ? 'en' : 'ms';
-    try { localStorage.setItem('mg-assistant-lang', lang); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
     applyLang();
     const first = messages.querySelector('.mg-assist-reply .mg-assist-bubble');
     if (first && !first.querySelector('p')) first.textContent = t('hello');

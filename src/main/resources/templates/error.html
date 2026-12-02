@@ -14,7 +14,7 @@
             <i class="fa-solid" th:classappend="${status} == 404 ? 'fa-compass' : 'fa-triangle-exclamation'"></i>
         </span>
         <p class="eyebrow-dark mt-6" th:text="${status} != null ? 'Error ' + ${status} : 'Error'">Error</p>
-        <h1 class="mt-3 text-3xl font-semibold" th:text="${status} == 404 ? 'We can''t find that page' : 'Something went wrong'">Something went wrong</h1>
+        <h1 class="mt-3 text-3xl font-semibold" th:text="${status} == 404 ? 'We can\'t find that page' : 'Something went wrong'">Something went wrong</h1>
         <p class="mt-4 leading-7 text-white/65" th:text="${status} == 404
                 ? 'The page you were looking for may have moved or no longer exists.'
                 : 'We hit an unexpected hiccup on our end. Please try again in a moment — your information is safe.'">Please try again in a moment.</p>
